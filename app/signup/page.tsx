@@ -4,13 +4,16 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Mail, Lock, User, ArrowRight, AlertCircle } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, AlertCircle, MapPin, Phone } from 'lucide-react';
 
 export default function SignupPage() {
   const router = useRouter();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
+    postalCode: '',
+    address: '',
     password: '',
     confirmPassword: '',
   });
@@ -23,6 +26,8 @@ export default function SignupPage() {
     // 名前の検証
     if (!formData.name.trim()) {
       newErrors.name = '名前を入力してください';
+    } else if (formData.name.trim().length < 2) {
+      newErrors.name = '名前は2文字以上で入力してください';
     }
 
     // メールの検証
@@ -32,11 +37,34 @@ export default function SignupPage() {
       newErrors.email = '有効なメールアドレスを入力してください';
     }
 
+    // 電話番号の検証
+    if (!formData.phone.trim()) {
+      newErrors.phone = '電話番号を入力してください';
+    } else if (!/^0\d{9,10}$/.test(formData.phone.replace(/-/g, ''))) {
+      newErrors.phone = '有効な電話番号を入力してください（例: 090-1234-5678）';
+    }
+
+    // 郵便番号の検証
+    if (!formData.postalCode.trim()) {
+      newErrors.postalCode = '郵便番号を入力してください';
+    } else if (!/^\d{3}-?\d{4}$/.test(formData.postalCode)) {
+      newErrors.postalCode = '有効な郵便番号を入力してください（例: 123-4567）';
+    }
+
+    // 住所の検証
+    if (!formData.address.trim()) {
+      newErrors.address = '住所を入力してください';
+    } else if (formData.address.trim().length < 5) {
+      newErrors.address = '住所は5文字以上で入力してください';
+    }
+
     // パスワードの検証
     if (!formData.password) {
       newErrors.password = 'パスワードを入力してください';
     } else if (formData.password.length < 8) {
       newErrors.password = 'パスワードは8文字以上で入力してください';
+    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
+      newErrors.password = 'パスワードは英大文字、英小文字、数字を含む必要があります';
     }
 
     // パスワード確認の検証
@@ -182,6 +210,78 @@ export default function SignupPage() {
                 />
               </div>
               {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+            </div>
+
+            {/* 電話番号 */}
+            <div>
+              <label htmlFor="phone" className="block text-sm font-semibold text-zinc-700 mb-2">
+                電話番号
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Phone className="w-5 h-5 text-zinc-400" />
+                </div>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className={`w-full pl-10 pr-4 py-3 border ${
+                    errors.phone ? 'border-red-300' : 'border-zinc-300'
+                  } rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-zinc-900`}
+                  placeholder="090-1234-5678"
+                />
+              </div>
+              {errors.phone && <p className="mt-1 text-sm text-red-600">{errors.phone}</p>}
+            </div>
+
+            {/* 郵便番号 */}
+            <div>
+              <label htmlFor="postalCode" className="block text-sm font-semibold text-zinc-700 mb-2">
+                郵便番号
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <MapPin className="w-5 h-5 text-zinc-400" />
+                </div>
+                <input
+                  type="text"
+                  id="postalCode"
+                  name="postalCode"
+                  value={formData.postalCode}
+                  onChange={handleChange}
+                  className={`w-full pl-10 pr-4 py-3 border ${
+                    errors.postalCode ? 'border-red-300' : 'border-zinc-300'
+                  } rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-zinc-900`}
+                  placeholder="123-4567"
+                />
+              </div>
+              {errors.postalCode && <p className="mt-1 text-sm text-red-600">{errors.postalCode}</p>}
+            </div>
+
+            {/* 住所 */}
+            <div>
+              <label htmlFor="address" className="block text-sm font-semibold text-zinc-700 mb-2">
+                住所
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <MapPin className="w-5 h-5 text-zinc-400" />
+                </div>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  value={formData.address}
+                  onChange={handleChange}
+                  className={`w-full pl-10 pr-4 py-3 border ${
+                    errors.address ? 'border-red-300' : 'border-zinc-300'
+                  } rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-zinc-900`}
+                  placeholder="東京都渋谷区〇〇1-2-3"
+                />
+              </div>
+              {errors.address && <p className="mt-1 text-sm text-red-600">{errors.address}</p>}
             </div>
 
             {/* パスワード */}
