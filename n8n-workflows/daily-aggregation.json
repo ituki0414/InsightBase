@@ -1,0 +1,196 @@
+{
+  "name": "Daily Aggregation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 4 * * *"
+            }
+          ]
+        }
+      },
+      "name": "Schedule - Daily 4AM JST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.AGGREGATOR_SERVICE_URL }}/aggregate/scores",
+        "method": "POST",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "name": "Aggregate POI Scores",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "operation": "equals",
+              "value2": "success"
+            }
+          ]
+        }
+      },
+      "name": "Check Scores Success",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [690, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.AGGREGATOR_SERVICE_URL }}/aggregate/areas",
+        "method": "POST",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "name": "Aggregate Areas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [910, 200]
+    },
+    {
+      "parameters": {
+        "channel": "={{ $env.SLACK_CHANNEL_ID }}",
+        "text": "Daily Aggregation Complete:\n- POI Scores Processed: {{ $json.processed }}\n- POI Scores Saved: {{ $json.saved }}\n- Global Mean: {{ JSON.stringify($json.globalStats.mean, null, 2) }}",
+        "otherOptions": {}
+      },
+      "name": "Notify Slack (Scores Success)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [1130, 100]
+    },
+    {
+      "parameters": {
+        "channel": "={{ $env.SLACK_CHANNEL_ID }}",
+        "text": "Error in POI Scores Aggregation:\n{{ JSON.stringify($json, null, 2) }}",
+        "otherOptions": {}
+      },
+      "name": "Notify Slack (Scores Error)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [910, 400]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "operation": "equals",
+              "value2": "success"
+            }
+          ]
+        }
+      },
+      "name": "Check Areas Success",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1130, 200]
+    },
+    {
+      "parameters": {
+        "channel": "={{ $env.SLACK_CHANNEL_ID }}",
+        "text": "Area Aggregation Complete:\n- Grids Processed: {{ $json.grids }}\n- Grids Saved: {{ $json.saved }}",
+        "otherOptions": {}
+      },
+      "name": "Notify Slack (Areas Success)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [1350, 100]
+    },
+    {
+      "parameters": {
+        "channel": "={{ $env.SLACK_CHANNEL_ID }}",
+        "text": "Error in Area Aggregation:\n{{ JSON.stringify($json, null, 2) }}",
+        "otherOptions": {}
+      },
+      "name": "Notify Slack (Areas Error)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [1350, 300]
+    }
+  ],
+  "connections": {
+    "Schedule - Daily 4AM JST": {
+      "main": [
+        [
+          {
+            "node": "Aggregate POI Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate POI Scores": {
+      "main": [
+        [
+          {
+            "node": "Check Scores Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Scores Success": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Areas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Slack (Scores Error)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Areas": {
+      "main": [
+        [
+          {
+            "node": "Check Areas Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Areas Success": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack (Areas Success)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Slack (Areas Error)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

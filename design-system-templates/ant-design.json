@@ -1,0 +1,250 @@
+{
+  "name": "Ant Design",
+  "description": "Ant Design - A design system for enterprise-level products",
+  "version": "5.0",
+  "colors": {
+    "primary": "#1677ff",
+    "success": "#52c41a",
+    "warning": "#faad14",
+    "error": "#ff4d4f",
+    "info": "#1677ff",
+    "link": "#1677ff",
+    "text": {
+      "primary": "rgba(0, 0, 0, 0.88)",
+      "secondary": "rgba(0, 0, 0, 0.65)",
+      "tertiary": "rgba(0, 0, 0, 0.45)",
+      "disabled": "rgba(0, 0, 0, 0.25)"
+    },
+    "background": {
+      "base": "#ffffff",
+      "container": "#ffffff",
+      "elevated": "#ffffff",
+      "layout": "#f5f5f5"
+    },
+    "border": {
+      "base": "#d9d9d9",
+      "secondary": "#f0f0f0"
+    },
+    "fill": {
+      "primary": "rgba(0, 0, 0, 0.88)",
+      "secondary": "rgba(0, 0, 0, 0.06)",
+      "tertiary": "rgba(0, 0, 0, 0.04)",
+      "quaternary": "rgba(0, 0, 0, 0.02)"
+    },
+    "blue": {
+      "1": "#e6f4ff",
+      "2": "#bae0ff",
+      "3": "#91caff",
+      "4": "#69b1ff",
+      "5": "#4096ff",
+      "6": "#1677ff",
+      "7": "#0958d9",
+      "8": "#003eb3",
+      "9": "#002c8c",
+      "10": "#001d66"
+    },
+    "green": {
+      "1": "#f6ffed",
+      "2": "#d9f7be",
+      "3": "#b7eb8f",
+      "4": "#95de64",
+      "5": "#73d13d",
+      "6": "#52c41a",
+      "7": "#389e0d",
+      "8": "#237804",
+      "9": "#135200",
+      "10": "#092b00"
+    },
+    "red": {
+      "1": "#fff2e8",
+      "2": "#ffd8bf",
+      "3": "#ffbb96",
+      "4": "#ff9c6e",
+      "5": "#ff7a45",
+      "6": "#ff4d4f",
+      "7": "#d4380d",
+      "8": "#ad2102",
+      "9": "#871400",
+      "10": "#610b00"
+    },
+    "gold": {
+      "1": "#fffbe6",
+      "2": "#fff1b8",
+      "3": "#ffe58f",
+      "4": "#ffd666",
+      "5": "#ffc53d",
+      "6": "#faad14",
+      "7": "#d48806",
+      "8": "#ad6800",
+      "9": "#874d00",
+      "10": "#613400"
+    },
+    "neutral": {
+      "1": "#ffffff",
+      "2": "#fafafa",
+      "3": "#f5f5f5",
+      "4": "#f0f0f0",
+      "5": "#d9d9d9",
+      "6": "#bfbfbf",
+      "7": "#8c8c8c",
+      "8": "#595959",
+      "9": "#434343",
+      "10": "#262626",
+      "11": "#1f1f1f",
+      "12": "#141414",
+      "13": "#000000"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "base": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif",
+      "code": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace"
+    },
+    "fontSize": {
+      "xs": "12px",
+      "sm": "14px",
+      "base": "14px",
+      "lg": "16px",
+      "xl": "20px",
+      "xxl": "24px",
+      "xxxl": "30px",
+      "xxxxl": "38px"
+    },
+    "fontWeight": {
+      "normal": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "lineHeight": {
+      "xs": "20px",
+      "sm": "22px",
+      "base": "22px",
+      "lg": "24px",
+      "xl": "28px",
+      "xxl": "32px",
+      "xxxl": "38px",
+      "xxxxl": "46px"
+    },
+    "headings": {
+      "h1": {
+        "fontSize": "38px",
+        "lineHeight": "46px",
+        "fontWeight": 600
+      },
+      "h2": {
+        "fontSize": "30px",
+        "lineHeight": "38px",
+        "fontWeight": 600
+      },
+      "h3": {
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 600
+      },
+      "h4": {
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 600
+      },
+      "h5": {
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      }
+    }
+  },
+  "spacing": {
+    "scale": [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 120, 160]
+  },
+  "borderRadius": {
+    "none": "0px",
+    "xs": "2px",
+    "sm": "4px",
+    "base": "6px",
+    "lg": "8px",
+    "xl": "16px",
+    "full": "9999px"
+  },
+  "shadows": {
+    "none": "none",
+    "sm": "0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02)",
+    "base": "0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02)",
+    "md": "0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05)",
+    "lg": "0 9px 28px 8px rgba(0, 0, 0, 0.05), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12)",
+    "xl": "0 16px 48px 16px rgba(0, 0, 0, 0.08), 0 12px 32px 0 rgba(0, 0, 0, 0.12), 0 6px 16px -8px rgba(0, 0, 0, 0.16)"
+  },
+  "motion": {
+    "easing": {
+      "easeInOut": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+      "easeOut": "cubic-bezier(0.215, 0.61, 0.355, 1)",
+      "easeIn": "cubic-bezier(0.55, 0.055, 0.675, 0.19)",
+      "easeOutBack": "cubic-bezier(0.12, 0.4, 0.29, 1.46)",
+      "easeInBack": "cubic-bezier(0.71, -0.46, 0.88, 0.6)",
+      "easeInOutBack": "cubic-bezier(0.71, -0.46, 0.29, 1.46)"
+    },
+    "duration": {
+      "fast": "100ms",
+      "base": "200ms",
+      "slow": "300ms"
+    }
+  },
+  "components": {
+    "button": {
+      "default": {
+        "height": "32px",
+        "paddingHorizontal": "15px",
+        "borderRadius": "6px",
+        "fontSize": "14px",
+        "fontWeight": 400
+      },
+      "large": {
+        "height": "40px",
+        "paddingHorizontal": "15px",
+        "borderRadius": "8px",
+        "fontSize": "16px"
+      },
+      "small": {
+        "height": "24px",
+        "paddingHorizontal": "7px",
+        "borderRadius": "4px",
+        "fontSize": "14px"
+      }
+    },
+    "input": {
+      "default": {
+        "height": "32px",
+        "paddingHorizontal": "11px",
+        "borderRadius": "6px",
+        "fontSize": "14px",
+        "borderColor": "#d9d9d9"
+      },
+      "large": {
+        "height": "40px",
+        "paddingHorizontal": "11px",
+        "borderRadius": "8px",
+        "fontSize": "16px"
+      },
+      "small": {
+        "height": "24px",
+        "paddingHorizontal": "7px",
+        "borderRadius": "4px",
+        "fontSize": "14px"
+      }
+    },
+    "card": {
+      "default": {
+        "borderRadius": "8px",
+        "padding": "24px",
+        "borderColor": "#f0f0f0",
+        "shadow": "sm"
+      }
+    }
+  },
+  "layout": {
+    "containerMaxWidth": "1200px",
+    "siderWidth": "200px",
+    "headerHeight": "64px",
+    "footerHeight": "64px"
+  }
+}

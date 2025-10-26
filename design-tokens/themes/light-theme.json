@@ -1,0 +1,46 @@
+{
+  "name": "Light Theme",
+  "description": "Light mode color overrides",
+
+  "color": {
+    "background": {
+      "primary": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "Primary background color"
+      },
+      "secondary": {
+        "value": "#f4f4f5",
+        "type": "color",
+        "description": "Secondary background color"
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "#18181b",
+        "type": "color",
+        "description": "Primary text color"
+      },
+      "secondary": {
+        "value": "#71717a",
+        "type": "color",
+        "description": "Secondary text color"
+      },
+      "tertiary": {
+        "value": "#a1a1aa",
+        "type": "color",
+        "description": "Tertiary text color"
+      }
+    },
+    "border": {
+      "default": {
+        "value": "#e4e4e7",
+        "type": "color"
+      },
+      "focus": {
+        "value": "#6366f1",
+        "type": "color"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+[dotenv@17.2.3] injecting env (7) from .env.local -- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit
+🧪 Gemini 2.5 Flash Prompt Test
+================================================================================
+
+📝 System Instruction:
+あなたは店舗経営と競合リサーチの最強のプロフェッショナルです。
+
+📝 User Prompt (first 300 chars):
+https://maps.app.goo.gl/3YBymfWPFMDa6Dip6
+
+このリンクの店舗の競合店舗を20〜30個全て完璧にリストアップしてください。
+
+リストアップした競合は、競合の性質に応じて以下の3つのカテゴリーに分類してください。
+
+I. 超直接競合（Ultra Direct Competitors）
+　対象店舗と立地・コンセプト・ターゲットが最も近く、顧客を直接奪い合う関係にある店舗
+
+II. 地域競合（Local & Functionally Similar Competitors）
+　対象店舗の所在地域圏内、あるいは類似機能・役割を持つ店舗で、代替対象となり得るもの
+...
+
+🚀 Calling Gemini API...
+
+✅ Response received (166538ms)
+
+📊 Metadata:
+   Finish reason: MAX_TOKENS
+   Safety ratings: []
+
+📝 Response length: 0 characters
+
+================================================================================
+🎯 GEMINI OUTPUT:
+================================================================================
+
+
+
+================================================================================
+
+💰 Token Usage:
+   Prompt tokens: 402
+   Response tokens: 0
+   Total tokens: 32401

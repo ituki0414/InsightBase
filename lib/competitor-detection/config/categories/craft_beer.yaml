@@ -1,0 +1,36 @@
+# クラフトビールバー専用設定
+category: craft_beer_bar
+travel_modes:
+  walk:
+    iso_minutes: 12
+  bike:
+    iso_minutes: 8
+price_band:
+  currency: JPY
+  bands: [800, 1200, 1800, 2500, 4000]
+hours_overlap_min: 0.25
+must_have_subcategories:
+  - bar
+  - liquor_store
+  - night_club
+nearby_ok_subcategories:
+  - restaurant
+  - cafe
+deny_keywords:
+  - テイクアウト専門
+  - 無人
+  - 社食
+  - ポップアップ
+  - ガールズバー
+  - キャバクラ
+  - ラウンジ
+synonyms:
+  - [クラフトビール, craft beer, ビアバー, beer bar]
+  - [ブルワリー, brewery, タップルーム]
+signals_weight:
+  iso_overlap: 0.35
+  topic_similarity: 0.25
+  price_distance: 0.15
+  hours_overlap: 0.15
+  pop_adj: 0.10
+  brand_cannibal: -0.10

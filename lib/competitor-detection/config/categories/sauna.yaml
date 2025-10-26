@@ -1,0 +1,36 @@
+# サウナ施設専用設定
+category: sauna
+travel_modes:
+  walk:
+    iso_minutes: 15
+  bike:
+    iso_minutes: 10
+  transit:
+    iso_minutes: 20
+price_band:
+  currency: JPY
+  bands: [1000, 1500, 2500, 4000, 6000, 10000]
+hours_overlap_min: 0.20
+must_have_subcategories:
+  - spa
+  - gym
+  - health
+nearby_ok_subcategories:
+  - lodging
+  - tourist_attraction
+deny_keywords:
+  - 岩盤浴のみ
+  - 女性専用
+  - 会員制専用
+  - ホテル付帯のみ
+synonyms:
+  - [サウナ, sauna, スパ, spa, 温浴施設]
+  - [ロウリュ, アウフグース]
+  - [フィンランド式, ドライサウナ, スチームサウナ]
+signals_weight:
+  iso_overlap: 0.30
+  topic_similarity: 0.30
+  price_distance: 0.20
+  hours_overlap: 0.10
+  pop_adj: 0.10
+  brand_cannibal: -0.10
